@@ -1,0 +1,15 @@
+Package: nginx-module-vts
+Version: 0.2.7-12+ubuntu22.04
+Architecture: amd64
+Maintainer: non7top <noreply@github.com>
+Depends: nginx (= 1.18.0-6ubuntu14.25)
+Filename: ./nginx-module-vts_0.2.7-12+ubuntu22.04_jammy_amd64.deb
+Size: 220298
+MD5sum: a389a890a73747ac775e48f88e1a788b
+SHA1: db647fce2a6cdf2d410a1505b1115ea9c99821b5
+SHA256: fc54ae6ea5b44947db819d088a57330b41b734a9e557099129e29dddf0a8b8dc
+Section: httpd
+Priority: optional
+Description: nginx virtual host traffic status module (prebuilt, jammy)
+ Prebuilt vozlt/nginx-module-vts v0.2.7 for Ubuntu jammy, built via non7top/nginx-modules GitHub Actions.
+

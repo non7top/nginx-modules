@@ -1,0 +1,12 @@
+Origin: nginx-modules
+Label: nginx-modules
+Suite: stable
+Codename: jammy
+Architectures: amd64
+Components: main
+Description: nginx-module-vts prebuilt repo for Ubuntu jammy (sigstore-verified, no GPG signature - see README)
+Date: Tue, 15 Dec 2026 10:03:08 +0000
+SHA256:
+ f22e76d9380c7152513daf55ba8bfd2854ae27c9dd6fcfbcb57901c0c71bdace 609 Packages
+ c7790538d81e6fd713377519869949b38049e946c9b50e65560024a4e0e90ebe 427 Packages.gz
+ 96f2c41daf727677eac1d348a16a281cff6ff1c7464450e47d905ab6a6328cc1 500 Packages.xz

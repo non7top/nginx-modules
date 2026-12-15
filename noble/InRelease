@@ -1,0 +1,12 @@
+Origin: nginx-modules
+Label: nginx-modules
+Suite: stable
+Codename: noble
+Architectures: amd64
+Components: main
+Description: nginx-module-vts prebuilt repo for Ubuntu noble (sigstore-verified, no GPG signature - see README)
+Date: Tue, 15 Dec 2026 10:03:08 +0000
+SHA256:
+ 2145f9764eef145baaa7c55e88e90067df58959fed9520185b6a67bdc607526c 608 Packages
+ db2a01ec8261f20832ae952a2d791df501838ce1d15afa74179be330fb01c771 426 Packages.gz
+ b24adbc7f5d33bbf35f9afc9c90216969c18e686409ad8722ebb3b93226725dc 496 Packages.xz

@@ -1,0 +1,12 @@
+Origin: nginx-modules
+Label: nginx-modules
+Suite: stable
+Codename: resolute
+Architectures: amd64
+Components: main
+Description: nginx-module-vts prebuilt repo for Ubuntu resolute (sigstore-verified, no GPG signature - see README)
+Date: Tue, 15 Dec 2026 10:03:08 +0000
+SHA256:
+ 4e26434f32e33a1554ac581ad15f2b663cef0f8fb50d80ef98f104adb7f88423 617 Packages
+ 1accdc8ba016522fecb54a13805d165c6398e655f553f592dfe3091773a1c36d 428 Packages.gz
+ 2c7d359e4d4330f46240d96bab169f1d493be9e83ceede82ceea4a484af0dce3 496 Packages.xz
