@@ -8,7 +8,7 @@
     "allow_update_branch": false,
     "default_branch": "master",
     "delete_branch_on_merge": false,
-    "description": "Prebuilt nginx dynamic modules for the wr0.ru fleet (jammy/noble/resolute), built via GitHub Actions - consumed by non7top/wr-salt-new",
+    "description": "Prebuilt nginx dynamic modules for jammy/noble/resolute, built via GitHub Actions and published as a signed apt repo",
     "has_discussions": false,
     "has_issues": true,
     "has_projects": true,
