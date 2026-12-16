@@ -74,7 +74,7 @@ jobs:
     strategy:
       matrix:
         include:
-          # jammy has no nginx-dev package (see ispconfig3/vts.sls) - builds
+          # jammy has no nginx-dev package - builds
           # against nginx.org's own upstream source instead, relying on
           # --with-compat for ABI compatibility with the distro's patched
           # binary, same reasoning as the noble/resolute path below.
@@ -234,7 +234,7 @@ jobs:
           path: dist
           merge-multiple: true
 
-      - name: sha256 of every built package, for pinning in ispconfig3/vts.sls
+      - name: sha256 of every built package, for pinning
         run: sha256sum dist/*.deb
 
       - uses: sigstore/cosign-installer@v3
@@ -255,7 +255,7 @@ jobs:
           gh release create "$tag" dist/*.deb dist/*.cosign.bundle \
             --repo "$GITHUB_REPOSITORY" \
             --title "nginx-module-vts ${{ needs.check.outputs.vts_ref }}-${{ needs.check.outputs.pkg_revision }}" \
-            --notes "Prebuilt .deb for jammy/noble/resolute - see wr-salt-new's ispconfig3/vts.sls for how these get consumed (downloaded directly and installed via Salt's pkg.installed, pinned by sha256).
+            --notes "Prebuilt .deb for jammy/noble/resolute, for manual download and install (pin by sha256).
 
           Each .deb has a matching .cosign.bundle - verify with:
               cosign verify-blob --bundle FILE.deb.cosign.bundle \\

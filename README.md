@@ -1,6 +1,6 @@
 # nginx-modules
 
-Prebuilt nginx dynamic modules for the wr0.ru fleet (jammy/22.04, noble/24.04, resolute/26.04), packaged as real `.deb`s and built via GitHub Actions. Consumed by [non7top/wr-salt-new](https://github.com/non7top/wr-salt-new) (`ispconfig3/vts.sls`), which installs from the signed apt repo published on the `apt-repo` branch (see "Installing via apt" below). Every build is also kept as a GitHub Release (`.deb` plus `.cosign.bundle`) for manual download and audit, independent of apt.
+Prebuilt nginx dynamic modules for jammy/22.04, noble/24.04 and resolute/26.04, packaged as real `.deb`s and built via GitHub Actions. Installable from the signed apt repo published on the `apt-repo` branch (see "Installing via apt" below). Every build is also kept as a GitHub Release (`.deb` plus `.cosign.bundle`) for manual download and audit, independent of apt.
 
 ## Why this exists
 
@@ -8,7 +8,7 @@ Compiling a module on every node it's deployed to works, but repeats the same bu
 
 ## How a module gets built
 
-Each module has its own workflow (currently just `nginx-module-vts`), triggered manually (`workflow_dispatch`) with the upstream module's git tag and a package revision to build. A scheduled run also rebuilds (same upstream tag, revision +1) whenever an Ubuntu archive's nginx no longer matches the version the published package depends on; otherwise it builds nothing. It's matrixed across the three OS releases the fleet actually runs, using the same build mechanism as the consuming Salt state does when it *does* still compile locally on a fresh clone:
+Each module has its own workflow (currently just `nginx-module-vts`), triggered manually (`workflow_dispatch`) with the upstream module's git tag and a package revision to build. A scheduled run also rebuilds (same upstream tag, revision +1) whenever an Ubuntu archive's nginx no longer matches the version the published package depends on; otherwise it builds nothing. It's matrixed across the three supported OS releases:
 
 - **jammy**: no `nginx-dev` package exists for it, so it builds against nginx.org's own upstream source (version-pinned + hash-verified) with `--with-compat`, relying on that flag's ABI-compatibility guarantee with the distro-patched binary.
 - **noble/resolute**: uses the `nginx-dev` package, which ships the exact matching nginx source tree plus the real build's own configure flags (`conf_flags`) - so the module always matches whatever `nginx-core` is actually installed on that release, with no separate version to track.
